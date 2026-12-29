@@ -1,5 +1,6 @@
 import path from 'node:path';
 import { CompareSource } from '../domain/value-objects/compare-source';
+import { FileFormat } from '../domain/value-objects/file-format';
 import type { RegistryInput } from '../types';
 
 export interface CompareVersionRequestProps {
@@ -9,9 +10,15 @@ export interface CompareVersionRequestProps {
   packageNameOverride?: string;
   registry: RegistryInput;
   compareSource: CompareSource;
+  fileFormat: FileFormat;
   compareRef?: string;
+  allowMissingCompareFile: boolean;
   versionPattern?: string;
   compareSemver: boolean;
+  ociRepository?: string;
+  ociTagPattern?: string;
+  ociUsername?: string;
+  ociToken?: string;
 }
 
 export class CompareVersionRequest {
@@ -22,9 +29,15 @@ export class CompareVersionRequest {
   readonly packageNameOverride: string;
   readonly registry: RegistryInput;
   readonly compareSource: CompareSource;
+  readonly fileFormat: FileFormat;
   readonly compareRef: string;
+  readonly allowMissingCompareFile: boolean;
   readonly versionPattern?: string;
   readonly compareSemver: boolean;
+  readonly ociRepository: string;
+  readonly ociTagPattern: string;
+  readonly ociUsername: string;
+  readonly ociToken: string;
 
   constructor(props: CompareVersionRequestProps) {
     this.cwd = props.cwd;
@@ -34,8 +47,14 @@ export class CompareVersionRequest {
     this.packageNameOverride = props.packageNameOverride?.trim() || '';
     this.registry = props.registry;
     this.compareSource = props.compareSource;
+    this.fileFormat = props.fileFormat;
     this.compareRef = props.compareRef?.trim() || '';
+    this.allowMissingCompareFile = props.allowMissingCompareFile;
     this.versionPattern = props.versionPattern?.trim() || undefined;
     this.compareSemver = props.compareSemver;
+    this.ociRepository = props.ociRepository?.trim() || '';
+    this.ociTagPattern = props.ociTagPattern?.trim() || '{version}';
+    this.ociUsername = props.ociUsername?.trim() || '';
+    this.ociToken = props.ociToken?.trim() || '';
   }
 }
